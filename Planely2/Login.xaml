@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Planely2.Login"
+             Title="Login">
+
+    <Grid ColumnDefinitions="2*,3*">
+        <!-- LADO ESQUERDO: Fundo azul e logo -->
+        <Grid BackgroundColor="#007AFF">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                <Image Source="planelylogo2.png"
+                       HeightRequest="400"
+                       WidthRequest="400"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- LADO DIREITO: Formulário -->
+        <Grid Grid.Column="1" BackgroundColor="White">
+            <VerticalStackLayout VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 WidthRequest="350"
+                                 Spacing="20">
+                <!-- Título -->
+                <Label Text="Iniciar Sessão"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#0A1F44"
+                       HorizontalOptions="Center"/>
+                <VerticalStackLayout Spacing="4">
+                    <!-- Gmail -->
+                    <Entry x:Name="Lgmail"
+                           Placeholder="Email"
+                       Keyboard="Email"
+                       PlaceholderColor="#696969"
+                       TextColor="#0A1F44"
+                       BackgroundColor="Transparent"/>
+                    <Label x:Name="ValidarEmail"
+                            Text="Email não pode estar vazio"
+                            TextColor="Red"
+                            FontSize="12"
+                            IsVisible="False"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout>
+                    <!-- Senha -->
+                    <Entry x:Name="Lpass"
+                       Placeholder="Palavra-passe"
+                       IsPassword="True"
+                       PlaceholderColor="#696969"
+                       TextColor="#0A1F44"
+                       BackgroundColor="Transparent"/>
+                    <Label x:Name="ValidarPass"
+                            Text="Password não pode estar vazia"
+                            TextColor="Red"
+                            FontSize="12"
+                            IsVisible="False"/>
+                </VerticalStackLayout>
+                <VerticalStackLayout>
+                    <!-- Botão -->
+                    <Button Text="Entrar"
+                        BackgroundColor="#007AFF"
+                        TextColor="White"
+                        CornerRadius="6"
+                        HeightRequest="45"
+                        FontAttributes="Bold"
+                        Clicked="btnEntrar"
+                        Style="{StaticResource HoverButton1}"/>
+                    <Label x:Name="ValidarLogin"
+                       Text="Email ou Password inválidos"
+                       TextColor="Red"
+                       FontSize="12"
+                       IsVisible="False"/>
+                </VerticalStackLayout>
+                <!-- Link -->
+                <Label Text="Ainda não tem conta? Registe-se"
+                    TextColor="#007AFF"
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    Style="{StaticResource HoverLabel}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLabelTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Planely2.EditarTransacaoPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F2F6FF"
+             Title="Editar Transação">
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <Label Text="Editar Transação"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#0059FF"
+                   HorizontalOptions="Center"/>
+
+                <Frame BackgroundColor="White"
+                   CornerRadius="20"
+                   Padding="25"
+                   HasShadow="True">
+                    <VerticalStackLayout Spacing="14">
+
+                        <Entry x:Name="txtDescricao"
+                           Placeholder="Descrição da transação"/>
+                        <Label x:Name="ValidarDescricao"
+                            Text="Descrição não pode estar vazia"
+                            TextColor="Red"
+                            FontSize="12"
+                            IsVisible="False"/>
+
+                        <Entry x:Name="txtValor"
+                           Placeholder="Valor (€)"
+                           Keyboard="Numeric"/>
+                        <Label x:Name="ValidarValor"
+                            Text="Valor não pode estar vazio"
+                            TextColor="Red"
+                            FontSize="12"
+                            IsVisible="False"/>
+
+                        <DatePicker x:Name="dpData"/>
+
+                        <Picker x:Name="pkTipo">
+                            <Picker.Items>
+                                <x:String>Despesa</x:String>
+                                <x:String>Receita</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <Picker x:Name="pkCategoria" 
+                                Title="Categoria"
+                                ItemDisplayBinding="{Binding Tipo}"/>
+
+                        <Button Text="Guardar Alterações"
+                            Clicked="OnGuardarClicked"
+                            Style="{StaticResource HoverButton1}"/>
+
+                        <Button Text="Cancelar"
+                            Clicked="OnCancelarClicked"
+                            Style="{StaticResource HoverButton2}"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

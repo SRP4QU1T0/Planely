@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Planely2.ImportarExtratoPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F2F6FF">
+
+    <Grid>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Título -->
+                <Label Text="Importar Extrato Bancário"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#0059FF"
+                   HorizontalOptions="Center"/>
+
+                <!-- BOTÕES TOGGLE -->
+                <Grid ColumnDefinitions="*,*" Margin="0,10">
+                    <Button Text="Importar Excel"
+                        Clicked="MostrarExcel"
+                        Style="{StaticResource HoverButton1}"/>
+
+                    <Button Grid.Column="1"
+                        Text="Inserir Manual"
+                        Clicked="MostrarManual"
+                        Style="{StaticResource HoverButton1}"/>
+                </Grid>
+
+                <!-- 🔵 CARD EXCEL -->
+                <Frame x:Name="ExcelView"
+                   BackgroundColor="White"
+                   CornerRadius="20"
+                   Padding="25"
+                   HasShadow="True"
+                   IsVisible="True">
+
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="20">
+
+                        <Image Source="excel_icon.png" HeightRequest="80"/>
+
+                        <Label Text="Selecione o ficheiro Excel (.xlsx)"
+                           FontSize="16"
+                           TextColor="#696969"
+                           HorizontalOptions="Center"/>
+
+                        <Button Text="Escolher Ficheiro"
+                            Clicked="OnImportClicked"
+                            WidthRequest="200"
+                            Style="{StaticResource HoverButton1}"/>
+
+                        <Label x:Name="lblStatus"
+                           IsVisible="False"
+                           FontSize="14"
+                           TextColor="Green"
+                           HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- 🟢 CARD MANUAL -->
+                <Frame x:Name="ManualView"
+                   BackgroundColor="White"
+                   CornerRadius="20"
+                   Padding="25"
+                   HasShadow="True"
+                   IsVisible="False">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <Entry x:Name="txtDescricao"
+                           Placeholder="Descrição da transação"/>
+                        <Label x:Name="ValidarDescricao"
+                            Text="Descrição não pode estar vazia"
+                            TextColor="Red"
+                            FontSize="12"
+                            IsVisible="False"/>
+
+                        <Entry x:Name="txtValor"
+                           Placeholder="Valor (€)"
+                           Keyboard="Numeric"/>
+                        <Label x:Name="ValidarValor"
+                            Text="Valor não pode estar vazio"
+                            TextColor="Red"
+                            FontSize="12"
+                            IsVisible="False"/>
+
+                        <DatePicker x:Name="dpData"/>
+
+                        <Picker x:Name="pkTipo">
+                            <Picker.Items>
+                                <x:String>Despesa</x:String>
+                                <x:String>Receita</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <Picker x:Name="pkCategoria"
+                                Title="Categoria"
+                                ItemDisplayBinding="{Binding Tipo}"/>
+
+                        <Button Text="Guardar Transação"
+                            Clicked="GuardarManual"
+                            Style="{StaticResource HoverButton1}"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Avatar no topo direito (MANTIDO) -->
+        <Border HeightRequest="48"
+                WidthRequest="48"
+                BackgroundColor="#E3E9F5"
+                StrokeThickness="0"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="0,20,20,0"
+                StrokeShape="RoundRectangle 24"
+                ZIndex="10">
+            <ImageButton x:Name="AvatarButton"
+                         Padding="0"
+                         BackgroundColor="Transparent"
+                         Aspect="AspectFill"
+                         CornerRadius="24"
+                         Clicked="OnAvatarClicked"
+                         Style="{StaticResource HoverImageButton}"/>
+        </Border>
+
+        <!-- Menu utilizador (MANTIDO) -->
+        <Border x:Name="UserMenu"
+                Padding="12"
+                BackgroundColor="White"
+                Stroke="#D0D7EB"
+                StrokeThickness="1"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="0,84,20,0"
+                IsVisible="False"
+                ZIndex="20"
+                StrokeShape="RoundRectangle 12">
+            <VerticalStackLayout Spacing="8" WidthRequest="200">
+                <Button Text="Configurações"
+                        Clicked="OnConfiguracoesClicked"
+                        Style="{StaticResource HoverButton2}"/>
+                <Button Text="Terminar sessão"
+                        Clicked="OnTerminarSessaoClicked"
+                        Style="{StaticResource HoverButtonFS}"/>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

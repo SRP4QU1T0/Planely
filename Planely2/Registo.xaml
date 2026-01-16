@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Planely2.Registo"
+             Title="Registo">
+
+    <Grid ColumnDefinitions="2*,3*">
+        <!-- LADO ESQUERDO: Fundo azul e logo -->
+        <Grid BackgroundColor="#007AFF">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                <Image Source="planelylogo2.png"
+                       HeightRequest="400"
+                       WidthRequest="400"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- LADO DIREITO: Formulário -->
+        <Grid Grid.Column="1" BackgroundColor="White">
+            <VerticalStackLayout VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 WidthRequest="350"
+                                 Spacing="18">
+                <Label Text="Criar Conta"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#0A1F44"
+                       HorizontalOptions="Center"/>
+
+                <VerticalStackLayout Spacing="4">
+                    <Entry x:Name="Rnome"
+                           Placeholder="Nome"
+                           PlaceholderColor="#696969"
+                           TextColor="#0A1F44"
+                           BackgroundColor="Transparent"/>
+                    <Label x:Name="NomeErroLabel"
+                           Text="Nome inválido"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Entry x:Name="Rsobrenome"
+                           Placeholder="Sobrenome"
+                           PlaceholderColor="#696969"
+                           TextColor="#0A1F44"
+                           BackgroundColor="Transparent"/>
+                    <Label x:Name="SobrenomeErroLabel"
+                           Text="Sobrenome inválido"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Entry x:Name="Rgmail"
+                           Placeholder="Email"
+                           Keyboard="Email"
+                           PlaceholderColor="#696969"
+                           TextColor="#0A1F44"
+                           BackgroundColor="Transparent"/>
+                    <Label x:Name="EmailErroLabel"
+                           Text="Email inválido (ex: nome@dominio.com)"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Entry x:Name="Rpass"
+                               Placeholder="Palavra-passe"
+                               IsPassword="True"
+                               PlaceholderColor="#696969"
+                               TextColor="#0A1F44"
+                               BackgroundColor="Transparent"/>
+                        <!-- ImageButton mostra a imagem dentro do botão; ajustei tamanho para caber -->
+                        <ImageButton x:Name="TogglePassButton"
+                                     Grid.Column="1"
+                                     Source="olho.png"
+                                     BackgroundColor="Transparent"
+                                     Clicked="OnTogglePasswordClicked"
+                                     WidthRequest="12"
+                                     HeightRequest="12"
+                                     Padding="0"
+                                     Margin="4,0,0,0"
+                                     Aspect="AspectFit"
+                                     VerticalOptions="Center"
+                                     HorizontalOptions="Center"/>
+                    </Grid>
+                    <Label x:Name="PasswordErroLabel"
+                           Text="Palavra-passe inválida"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Entry x:Name="RconfirmPass"
+                           Placeholder="Confirmar Palavra-passe"
+                           IsPassword="True"
+                           PlaceholderColor="#696969"
+                           TextColor="#0A1F44"
+                           BackgroundColor="Transparent"/>
+                    <Label x:Name="ConfirmPasswordErroLabel"
+                           Text="As palavras-passe não coincidem"
+                           TextColor="Red"
+                           FontSize="12"
+                           IsVisible="False"/>
+                </VerticalStackLayout>
+
+                <Button Text="Criar Conta"
+                        BackgroundColor="#007AFF"
+                        TextColor="White"
+                        CornerRadius="6"
+                        HeightRequest="45"
+                        FontAttributes="Bold"
+                        Clicked="btnRegisto"
+                        Style="{StaticResource HoverButton1}"/>
+
+                <Label Text="Já tem conta? Entrar"
+                    TextColor="#007AFF"
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    Style="{StaticResource HoverLabel}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLabelTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

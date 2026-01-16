@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Planely2.Pagina"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F2F6FF">
+    
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+                
+                <!-- Título e Botão de Seleção -->
+                <!-- Título e Checkbox de Seleção -->
+                <Grid Margin="0,0,0,10">
+                    <!-- Título centrado -->
+                    <Label Text="Transações Bancárias"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="#0059FF"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                           
+                    <!-- Checkbox à esquerda -->
+                    <CheckBox x:Name="chkSelecionarTodas"
+                              CheckedChanged="OnSelecionarTodasCheckedChanged"
+                              VerticalOptions="Center"
+                              HorizontalOptions="Start"
+                              Color="#0059FF"
+                              Margin="0,0,10,0"/>
+                </Grid>
+
+                <!-- Lista de Transações -->
+                <CollectionView x:Name="listaTransacoes">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="{Binding CorFundo}"
+                                   CornerRadius="15"
+                                   Padding="15"
+                                   HasShadow="True"
+                                   Margin="0,0,0,15">
+                                <Grid RowDefinitions="Auto,Auto,Auto" 
+                                      ColumnDefinitions="Auto,*,Auto"
+                                      RowSpacing="8"
+                                      ColumnSpacing="12">
+                                    
+                                    <!-- Checkbox de Seleção (sempre visível) -->
+                                    <CheckBox Grid.Row="0"
+                                              Grid.Column="0"
+                                              Grid.RowSpan="3"
+                                              IsChecked="{Binding IsSelected}"
+                                              VerticalOptions="Center"
+                                              WidthRequest="24"
+                                              HeightRequest="24"/>
+                                    
+                                    <!-- Descrição -->
+                                    <Label Grid.Row="0" 
+                                           Grid.Column="1"
+                                           Text="{Binding DescricaoMovimento}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#333333"
+                                           VerticalOptions="Center"/>
+                                    
+                                    <!-- Botão Editar à Direita -->
+                                    <Button Grid.Row="0"
+                                            Grid.Column="2"
+                                            Grid.RowSpan="3"
+                                            Text="✏️"
+                                            Clicked="OnEditarClicked"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="#0059FF"
+                                            TextColor="White"
+                                            CornerRadius="8"
+                                            WidthRequest="40"
+                                            HeightRequest="40"
+                                            Padding="0"
+                                            FontSize="18"
+                                            VerticalOptions="Center"/>
+                                    
+                                    <!-- Data -->
+                                    <Label Grid.Row="1" 
+                                           Grid.Column="1"
+                                           Text="{Binding DataMov, StringFormat='Data: {0:dd/MM/yyyy}'}"
+                                           FontSize="13"
+                                           TextColor="#696969"/>
+                                    
+                                    <!-- Valor -->
+                                    <Label Grid.Row="2" 
+                                           Grid.Column="1"
+                                           Text="{Binding ValorFormatado}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding CorValor}"/>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Mensagem quando não há transações -->
+                <Label x:Name="lblSemTransacoes"
+                       Text="Não há transações para exibir."
+                       FontSize="16"
+                       TextColor="#696969"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       IsVisible="False"
+                       Margin="0,50,0,0"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Botão Flutuante para Adicionar Transação -->
+        <Button x:Name="btnAdicionarTransacao"
+                Text="+ Adicionar Transação"
+                Clicked="OnAdicionarTransacaoClicked"
+                BackgroundColor="#0059FF"
+                TextColor="White"
+                CornerRadius="25"
+                Padding="20,12"
+                FontSize="16"
+                FontAttributes="Bold"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,20,20"
+                ZIndex="10"
+                Style="{StaticResource HoverButton1}"/>
+
+        <!-- Barra de Ações para Selecionadas -->
+        <Frame x:Name="barraAcoesSelecionadas"
+               BackgroundColor="White"
+               CornerRadius="15"
+               Padding="15"
+               HasShadow="True"
+               HorizontalOptions="Fill"
+               VerticalOptions="End"
+               Margin="20,0,20,20"
+               ZIndex="10"
+               IsVisible="False">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                <Label x:Name="lblContadorSelecionadas"
+                       Text=""
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#0059FF"
+                       VerticalOptions="Center"
+                       Grid.Column="0"/>
+                
+                <Button Text="🗑️ Eliminar"
+                        Clicked="OnEliminarSelecionadasClicked"
+                        BackgroundColor="#FF4444"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Padding="15,10"
+                        Grid.Column="1"/>
+                
+                <Button Text="📁 Categorizar"
+                        Clicked="OnCategorizarSelecionadasClicked"
+                        BackgroundColor="#FFA500"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Padding="15,10"
+                        Grid.Column="2"/>
+            </Grid>
+        </Frame>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,11 @@
+<!-- Faz com que quando ponho o rato em cima da label apareça sublinhado-->
+<Application.Resources>
+    <Style x:Key="HoverUnderlineLabel" TargetType="Label">
+        <Setter Property="TextDecorations" Value="None"/>
+        <Style.Triggers>
+            <Trigger TargetType="Label" Property="IsPointerOver" Value="True">
+                <Setter Property="TextDecorations" Value="Underline"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</Application.Resources>
